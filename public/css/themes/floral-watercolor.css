@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-floral-watercolor { --catalog-paper: #f8f4ef; --catalog-ink: #4d5b52; --catalog-muted: #718078; --catalog-accent: #9b7880; --catalog-hero: #f1e9e4; --catalog-story: #fcfaf6; --catalog-events: #edf0e8; --catalog-card: #fffdf8; --catalog-line: #d8ddd3; --catalog-display: Georgia, serif; --catalog-card-radius: 1.2rem; --catalog-nav: #4d5b52; }
+body.theme-floral-watercolor .site-header { color: var(--catalog-nav); }
+body.theme-floral-watercolor .catalog-hero { background-image: radial-gradient(ellipse at 18% 25%, rgb(220 180 181 / 60%), transparent 33%), radial-gradient(ellipse at 84% 68%, rgb(183 201 176 / 62%), transparent 34%), linear-gradient(135deg, #f1e9e4, #f5f1e9); }
+body.theme-floral-watercolor .catalog-hero-content { max-width: 48rem; }
+body.theme-floral-watercolor .catalog-couple-name { padding: 1.2rem; border-block: 1px solid rgb(112 128 120 / 32%); }
+body.theme-floral-watercolor .catalog-hero-ornament span:nth-child(1) { border: 0; background: rgb(255 255 255 / 42%); filter: blur(2px); }
+body.theme-floral-watercolor .catalog-story { background: linear-gradient(115deg, #f8f4ef, #f0f1e9); }
+body.theme-floral-watercolor .catalog-event-card { border-radius: 1.2rem 2.8rem 1.2rem 2.8rem; }
+@media (max-width: 700px) { body.theme-floral-watercolor .catalog-couple-name { padding: .8rem .2rem; } }

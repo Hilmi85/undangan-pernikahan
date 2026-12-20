@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-luxury-gold { --catalog-paper: #111313; --catalog-ink: #f4efe4; --catalog-muted: #c5bdac; --catalog-accent: #d0b26e; --catalog-hero: #151817; --catalog-story: #1c201e; --catalog-events: #111413; --catalog-card: #202421; --catalog-line: rgb(208 178 110 / 48%); --catalog-display: 'Palatino Linotype', Georgia, serif; --catalog-card-radius: .15rem; --catalog-link-hover: #111313; --catalog-nav: #f4efe4; }
+body.theme-luxury-gold .site-header { color: var(--catalog-nav); }
+body.theme-luxury-gold .catalog-hero { background-image: radial-gradient(ellipse at center, #292820, #151817 68%); }
+body.theme-luxury-gold .catalog-hero-content { max-width: 50rem; padding-block: 2rem; border-block: 1px solid var(--catalog-accent); }
+body.theme-luxury-gold .catalog-couple-name { font-size: clamp(3rem, 8vw, 7rem); }
+body.theme-luxury-gold .catalog-story, body.theme-luxury-gold .catalog-events { border-top: 1px solid var(--catalog-line); }
+body.theme-luxury-gold .catalog-event-card { background: #181c1a; }
+body.theme-luxury-gold .catalog-closing { border-top: 1px solid var(--catalog-accent); }
+@media (max-width: 700px) { body.theme-luxury-gold .catalog-hero-content { padding-block: 1.2rem; } }

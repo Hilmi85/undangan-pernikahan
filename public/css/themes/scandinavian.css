@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-scandinavian { --catalog-paper: #f2f0e9; --catalog-ink: #343a36; --catalog-muted: #69716c; --catalog-accent: #718075; --catalog-hero: #e4e5dc; --catalog-story: #f8f7f2; --catalog-events: #e8e7df; --catalog-card: #fbfaf6; --catalog-display: 'Palatino Linotype', Georgia, serif; --catalog-card-radius: 1rem; --catalog-nav: #343a36; }
+body.theme-scandinavian .site-header { color: var(--catalog-nav); }
+body.theme-scandinavian .catalog-hero { grid-template-columns: 1.2fr .8fr; }
+body.theme-scandinavian .catalog-hero-content { margin-left: 0; text-align: left; }
+body.theme-scandinavian .catalog-couple-name { justify-items: start; font-size: clamp(3rem, 7vw, 6.4rem); }
+body.theme-scandinavian .catalog-hero-ornament span:nth-child(1) { top: 18%; right: 15%; width: 20vw; border-radius: 1.5rem; background: #d2d8ce; }
+body.theme-scandinavian .catalog-story { border-block: 1px solid #d6d8d0; }
+body.theme-scandinavian .catalog-event-card { box-shadow: 0 12px 32px rgb(52 58 54 / 6%); }
+@media (max-width: 700px) { body.theme-scandinavian .catalog-hero { grid-template-columns: 1fr; } }

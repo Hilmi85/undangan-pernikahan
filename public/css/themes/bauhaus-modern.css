@@ -1,0 +1,13 @@
+@import './catalog-base.css';
+
+body.theme-bauhaus-modern { --catalog-paper: #f0ede3; --catalog-ink: #17212b; --catalog-muted: #4d5962; --catalog-accent: #d83c32; --catalog-hero: #f1e8d4; --catalog-story: #f8f5eb; --catalog-events: #e8e1d4; --catalog-card: #fffdf6; --catalog-display: Arial, sans-serif; --catalog-card-radius: 0; --catalog-button-radius: 0; --catalog-nav: #17212b; }
+body.theme-bauhaus-modern .site-header { color: var(--catalog-nav); }
+body.theme-bauhaus-modern .catalog-hero { justify-items: start; }
+body.theme-bauhaus-modern .catalog-hero-content { margin-left: 0; text-align: left; }
+body.theme-bauhaus-modern .catalog-couple-name { justify-items: start; font-weight: 800; letter-spacing: -.08em; text-transform: uppercase; }
+body.theme-bauhaus-modern .catalog-couple-name i { color: #1d5c88; }
+body.theme-bauhaus-modern .catalog-hero-ornament span:nth-child(1) { top: 18%; right: 14%; width: 18vw; border: 0; border-radius: 50%; background: #d83c32; opacity: .9; }
+body.theme-bauhaus-modern .catalog-hero-ornament span:nth-child(2) { bottom: 18%; left: auto; right: 29%; width: 12vw; border: 0; background: #e3b42f; opacity: .9; }
+body.theme-bauhaus-modern .catalog-event-card { border-width: 2px; }
+body.theme-bauhaus-modern .catalog-event-number { color: #1d5c88; }
+@media (max-width: 700px) { body.theme-bauhaus-modern .catalog-hero-content { margin-inline: auto; text-align: center; } body.theme-bauhaus-modern .catalog-couple-name { justify-items: center; } }

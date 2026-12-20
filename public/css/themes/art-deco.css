@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-art-deco { --catalog-paper: #151617; --catalog-ink: #f4ead1; --catalog-muted: #c6b890; --catalog-accent: #d4b86e; --catalog-hero: #1b1b1a; --catalog-story: #20201e; --catalog-events: #171817; --catalog-card: #22221f; --catalog-line: rgb(212 184 110 / 52%); --catalog-display: Georgia, serif; --catalog-card-radius: 0; --catalog-nav: #f4ead1; }
+body.theme-art-deco .site-header { color: var(--catalog-nav); }
+body.theme-art-deco .catalog-hero { background-image: repeating-linear-gradient(90deg, transparent 0 2rem, rgb(212 184 110 / 8%) 2rem 2.08rem), #1b1b1a; }
+body.theme-art-deco .catalog-hero-content { padding: 3rem 1rem; border-block: 1px solid var(--catalog-accent); }
+body.theme-art-deco .catalog-couple-name { text-transform: uppercase; letter-spacing: .02em; }
+body.theme-art-deco .catalog-hero-ornament span:nth-child(1) { top: 18%; right: 25%; width: 8rem; border-radius: 50% 50% 0 0; }
+body.theme-art-deco .catalog-event-card { border-radius: 0; background: linear-gradient(145deg, #24231f, #181918); }
+body.theme-art-deco .catalog-closing { border-top: 1px solid var(--catalog-accent); }
+@media (max-width: 700px) { body.theme-art-deco .catalog-hero-content { padding: 2rem .5rem; } }

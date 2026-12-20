@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-soft-romantic { --catalog-paper: #fbf1ef; --catalog-ink: #654d50; --catalog-muted: #8a7073; --catalog-accent: #bd7b85; --catalog-hero: #f3dedc; --catalog-story: #fff8f5; --catalog-events: #f6e8e4; --catalog-card: #fffaf8; --catalog-line: #e8ccca; --catalog-display: 'Palatino Linotype', Georgia, serif; --catalog-card-radius: 1.5rem; --catalog-nav: #654d50; }
+body.theme-soft-romantic .site-header { color: var(--catalog-nav); }
+body.theme-soft-romantic .catalog-hero { background-image: radial-gradient(ellipse at 18% 18%, #fff8f6 0 7%, transparent 34%), radial-gradient(ellipse at 82% 76%, #eac9ca 0 8%, transparent 36%); }
+body.theme-soft-romantic .catalog-couple-name { font-style: italic; }
+body.theme-soft-romantic .catalog-hero-ornament span { border-color: #c9868e; }
+body.theme-soft-romantic .catalog-hero-ornament span:nth-child(1) { width: 26vw; border-radius: 48% 52% 63% 37%; }
+body.theme-soft-romantic .catalog-event-card { box-shadow: 0 14px 30px rgb(133 82 87 / 8%); }
+body.theme-soft-romantic .catalog-closing { background: #f1dcda; }
+@media (max-width: 700px) { body.theme-soft-romantic .catalog-hero { background-position: center; } }

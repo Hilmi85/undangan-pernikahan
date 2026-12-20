@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-retro-romance { --catalog-paper: #f4e6cf; --catalog-ink: #5a382c; --catalog-muted: #805c4e; --catalog-accent: #b25f45; --catalog-hero: #f1d8b6; --catalog-story: #f7ecd9; --catalog-events: #e8c9a4; --catalog-card: #fbf2e3; --catalog-line: #93674d; --catalog-display: Georgia, serif; --catalog-card-radius: .25rem; --catalog-button-radius: .25rem; --catalog-nav: #5a382c; }
+body.theme-retro-romance .site-header { color: var(--catalog-nav); }
+body.theme-retro-romance .catalog-hero { justify-items: start; background-image: repeating-linear-gradient(135deg, #f1d8b6 0 2rem, #efd2ad 2rem 2.08rem); }
+body.theme-retro-romance .catalog-hero-content { margin-left: 0; padding: 2rem; border: 2px solid #93674d; background: rgb(251 242 227 / 78%); text-align: left; }
+body.theme-retro-romance .catalog-couple-name { justify-items: start; }
+body.theme-retro-romance .catalog-kicker { color: #b25f45; }
+body.theme-retro-romance .catalog-event-card { border: 2px solid #93674d; box-shadow: 4px 4px 0 #b25f45; }
+body.theme-retro-romance .catalog-closing { background: #5a382c; color: #f4e6cf; }
+@media (max-width: 700px) { body.theme-retro-romance .catalog-hero-content { margin-inline: auto; padding: 1.15rem .8rem; text-align: center; } body.theme-retro-romance .catalog-couple-name { justify-items: center; } }

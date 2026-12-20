@@ -1,0 +1,131 @@
+body.theme-sakura-blossom, .theme-sakura {
+    --paper: #fff7f8;
+    --ink: #472432;
+    --muted: #6e4a57;
+    --green: #7f9a78;
+    --gold: #a83a58;
+    --line: #f1cdd6;
+    --rose: #b8395c;
+    --rose-dark: #8f2945;
+    --blush: #fde4ea;
+    --petal: #f7b6c8;
+    --plum: #4a2633;
+    --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-body: "Segoe UI", Arial, sans-serif;
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+body.theme-sakura-blossom .site-header, .theme-sakura .site-header { color: var(--ink); }
+body.theme-sakura-blossom .brand span, .theme-sakura .brand span { color: var(--rose); }
+body.theme-sakura-blossom .site-nav a:hover, body.theme-sakura-blossom .site-nav a:focus-visible, .theme-sakura .site-nav a:hover, .theme-sakura .site-nav a:focus-visible { color: var(--rose); }
+body.theme-sakura-blossom :focus-visible, .theme-sakura :focus-visible { outline-color: var(--rose-dark); }
+.theme-sakura .sakura-closing :focus-visible { outline-color: #ffd5e0; }
+.theme-sakura .button { transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+
+.sakura-hero { position: relative; display: grid; min-height: min(760px, 100svh); overflow: hidden; align-content: center; justify-items: center; padding: 8rem 1.25rem 5rem; background: linear-gradient(180deg, #fff9fa 0%, #fde8ee 55%, #f9d5df 100%); color: var(--ink); text-align: center; }
+.sakura-sun { position: absolute; top: 12%; right: 10%; width: clamp(7rem, 18vw, 15rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff 0, #ffd9e3 55%, #f7b0c4 100%); box-shadow: 0 0 4rem rgb(247 176 196 / 55%); opacity: .85; pointer-events: none; }
+.sakura-blossom { position: absolute; right: 6%; bottom: 12%; width: 7rem; height: 7rem; pointer-events: none; opacity: .55; }
+.sakura-blossom span { position: absolute; top: 50%; left: 50%; width: 2.2rem; height: 3rem; margin: -3rem 0 0 -1.1rem; border-radius: 60% 60% 55% 55%; background: linear-gradient(180deg, #fff7f9, #f4a5ba); transform-origin: 50% 100%; }
+.sakura-blossom span:nth-child(1) { transform: rotate(0deg); }
+.sakura-blossom span:nth-child(2) { transform: rotate(72deg); }
+.sakura-blossom span:nth-child(3) { transform: rotate(144deg); }
+.sakura-blossom span:nth-child(4) { transform: rotate(216deg); }
+.sakura-blossom span:nth-child(5) { transform: rotate(288deg); }
+.sakura-blossom::after { position: absolute; top: 50%; left: 50%; width: 1rem; height: 1rem; margin: -.5rem 0 0 -.5rem; border-radius: 50%; background: #e98ba5; content: ""; }
+.sakura-petals { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.sakura-petals span { position: absolute; top: -2.5rem; width: .85rem; height: 1.1rem; border-radius: 60% 0 60% 0; background: linear-gradient(135deg, #fff7f9, #f495ae); opacity: .8; }
+.sakura-petals span:nth-child(1) { left: 8%; --petal-duration: 11s; --petal-delay: 0s; }
+.sakura-petals span:nth-child(2) { left: 24%; --petal-duration: 14s; --petal-delay: 2.5s; --petal-drift: -2.2rem; }
+.sakura-petals span:nth-child(3) { left: 42%; --petal-duration: 12s; --petal-delay: 4s; }
+.sakura-petals span:nth-child(4) { left: 61%; --petal-duration: 15s; --petal-delay: 1s; --petal-drift: -1.6rem; }
+.sakura-petals span:nth-child(5) { left: 78%; --petal-duration: 10s; --petal-delay: 3.2s; }
+.sakura-petals span:nth-child(6) { left: 91%; --petal-duration: 13s; --petal-delay: 5.5s; --petal-drift: -2.6rem; }
+.sakura-hero-inner { position: relative; z-index: 2; width: min(100%, 54rem); }
+.sakura-kicker { display: inline-block; margin: 0 0 1.3rem; color: var(--rose); font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.sakura-hero h1 { display: grid; justify-items: center; gap: .3rem; margin: 0; font-family: var(--font-display); font-size: clamp(3rem, 9vw, 7rem); font-weight: 400; letter-spacing: -.045em; line-height: .95; overflow-wrap: anywhere; }
+.sakura-amp { color: var(--rose); font-size: .6em; font-style: italic; }
+.sakura-date { display: inline-block; margin: 1.5rem 0 1.8rem; padding: .5rem 1.1rem; border: 1px solid var(--rose); border-radius: 999px; background: rgb(255 255 255 / 65%); color: var(--rose-dark); font-size: .86rem; font-weight: 600; letter-spacing: .14em; }
+.button.sakura-button { border-color: var(--rose); border-radius: 999px; background: var(--rose); padding-inline: 1.35rem; color: #ffffff; }
+.button.sakura-button:hover, .button.sakura-button:focus-visible, .button.sakura-button:active { border-color: var(--rose-dark); background: var(--rose-dark); color: #ffffff; transform: translateY(-2px); }
+
+.sakura-label { margin: 0 0 .9rem; color: var(--gold); font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.sakura-label-light { color: #ffd5e0; }
+.sakura-story { padding-block: clamp(4.5rem, 10vw, 7rem); background: #fffafa; text-align: center; }
+.sakura-story h2, .sakura-events h2, .sakura-closing h2, .sakura-gallery h2 { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(2.2rem, 5.2vw, 3.9rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; overflow-wrap: anywhere; }
+.sakura-copy { max-width: 40rem; margin: 1.4rem auto 0; color: var(--muted); }
+.sakura-parents { margin-top: 1.7rem; color: var(--muted); }
+.sakura-parents strong { color: var(--ink); }
+
+.sakura-events { padding-block: clamp(4.5rem, 10vw, 7rem); background: var(--blush); text-align: center; }
+.sakura-heading { margin-bottom: 2.4rem; }
+.sakura-event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; text-align: left; }
+.sakura-event-card { position: relative; min-width: 0; padding: 2.1rem 1.6rem 1.5rem; border: 1px solid #f0c4d0; border-radius: 1.5rem 1.5rem 1.5rem .4rem; background: #fffafa; box-shadow: 0 .6rem 1.4rem rgb(160 58 88 / 8%); }
+.sakura-event-number { position: absolute; top: -1rem; left: 1.4rem; display: grid; width: 2.7rem; height: 2.7rem; place-items: center; border-radius: 50% 50% 50% .3rem; background: var(--rose); color: #ffffff; font-family: var(--font-display); font-size: .9rem; font-style: italic; }
+.sakura-event-card h3 { margin: 0 0 .8rem; color: var(--ink); font-family: var(--font-display); font-size: 1.7rem; font-weight: 400; overflow-wrap: anywhere; }
+.sakura-event-card p { margin: .3rem 0; color: var(--muted); font-size: .87rem; line-height: 1.65; }
+.sakura-event-card .event-venue-name { color: var(--ink); }
+.sakura-event-card .event-venue-address { white-space: pre-line; }
+.sakura-event-note { color: var(--muted); }
+.theme-sakura .event-action { border-radius: 999px; color: var(--rose-dark); }
+.theme-sakura .event-action:hover, .theme-sakura .event-action:focus-visible, .theme-sakura .event-action:active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+
+.sakura-gallery { padding-block: clamp(4.5rem, 10vw, 7rem); background: #fffafa; text-align: center; }
+.sakura-gallery .eyebrow { color: var(--gold); }
+.sakura-gallery h2 { margin-bottom: 2.2rem; }
+.sakura-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(.9rem, 3vw, 2rem); }
+.sakura-gallery-item { min-width: 0; aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border: .5rem solid #ffffff; border-radius: 1.4rem 1.4rem .5rem 1.4rem; background: #f6dbe2; box-shadow: 0 .6rem 1.5rem rgb(160 58 88 / 10%); }
+.sakura-gallery-item:nth-child(3n + 2) { transform: translateY(1rem); }
+
+.sakura-closing { padding-block: clamp(5rem, 10vw, 7.5rem); background-color: var(--plum); background-image: radial-gradient(circle at 50% 0%, rgb(201 74 106 / 35%) 0, transparent 55%); color: #fff5f7; text-align: center; }
+.sakura-closing h2 { color: #fff5f7; }
+.sakura-closing p { max-width: 42rem; margin: .8rem auto 0; color: #f3d7df; line-height: 1.75; }
+.sakura-closing .signature { color: #ffd5e0; font-size: 1.15rem; font-style: italic; }
+
+@keyframes sakura-fall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+    10% { opacity: .85; }
+    85% { opacity: .75; }
+    100% { opacity: 0; transform: translate3d(var(--petal-drift, 2.2rem), 90vh, 0) rotate(300deg); }
+}
+
+@keyframes sakura-bloom {
+    from { opacity: 0; transform: translateY(.8rem) scale(.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sakura-sway {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .theme-sakura .sakura-petals span { animation: sakura-fall var(--petal-duration, 12s) linear var(--petal-delay, 0s) infinite; }
+    .theme-sakura .sakura-blossom { transform-origin: 50% 50%; animation: sakura-sway 7s ease-in-out infinite alternate; }
+    .theme-sakura .sakura-kicker { animation: invitation-fade .7s ease .1s backwards; }
+    .theme-sakura .sakura-hero h1 { animation: sakura-bloom .95s cubic-bezier(.22, .7, .25, 1) .22s backwards; }
+    .theme-sakura .sakura-date { animation: invitation-rise .8s cubic-bezier(.22, .7, .25, 1) .56s backwards; }
+    .theme-sakura .sakura-hero .button { animation: invitation-rise .8s cubic-bezier(.22, .7, .25, 1) .7s backwards; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .theme-sakura .sakura-gallery-item:hover img { transform: scale(1.045); }
+}
+
+@media (max-width: 640px) {
+    .theme-sakura .sakura-hero { min-height: min(680px, 90svh); padding: 6.5rem 1rem 4rem; }
+    .theme-sakura .sakura-hero h1 { font-size: clamp(2.4rem, 12vw, 4.2rem); }
+    .theme-sakura .sakura-sun { right: -2rem; }
+    .theme-sakura .sakura-blossom { right: -1rem; bottom: 1.5rem; opacity: .35; }
+    .theme-sakura .sakura-event-grid { grid-template-columns: 1fr; }
+    .theme-sakura .sakura-event-card { padding: 2rem 1.2rem 1.2rem; }
+    .theme-sakura .sakura-gallery-grid { gap: .8rem; }
+    .theme-sakura .sakura-gallery-item { border-width: .35rem; }
+    .theme-sakura .sakura-gallery-item:nth-child(3n + 2) { transform: none; }
+    .theme-sakura .sakura-parents { gap: .75rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-sakura *, .theme-sakura *::before, .theme-sakura *::after { transition: none !important; }
+}

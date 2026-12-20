@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-newspaper-wedding { --catalog-paper: #f3f0e8; --catalog-ink: #222321; --catalog-muted: #585954; --catalog-accent: #5d625d; --catalog-hero: #f7f5ef; --catalog-story: #f7f5ef; --catalog-events: #e8e6df; --catalog-card: #f9f8f3; --catalog-line: #777970; --catalog-display: Georgia, serif; --catalog-card-radius: 0; --catalog-button-radius: 0; --catalog-nav: #222321; }
+body.theme-newspaper-wedding .site-header { color: var(--catalog-nav); }
+body.theme-newspaper-wedding .catalog-hero { min-height: 88svh; background: #f7f5ef; }
+body.theme-newspaper-wedding .catalog-hero-content { max-width: 68rem; padding-block: 1rem; border-block: 4px double #222321; }
+body.theme-newspaper-wedding .catalog-kicker, body.theme-newspaper-wedding .catalog-overline { color: #222321; letter-spacing: .25em; }
+body.theme-newspaper-wedding .catalog-couple-name { font-size: clamp(3rem, 9vw, 8rem); font-weight: 700; }
+body.theme-newspaper-wedding .catalog-story .catalog-copy { columns: 2; column-gap: 2rem; }
+body.theme-newspaper-wedding .catalog-event-card { border: 0; border-top: 1px solid #777970; }
+@media (max-width: 700px) { body.theme-newspaper-wedding .catalog-story .catalog-copy { columns: 1; } }

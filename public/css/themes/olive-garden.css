@@ -1,0 +1,10 @@
+@import './catalog-base.css';
+
+body.theme-olive-garden { --catalog-paper: #f4f0e4; --catalog-ink: #394632; --catalog-muted: #68745a; --catalog-accent: #778553; --catalog-hero: #e7e6d2; --catalog-story: #f8f6ed; --catalog-events: #e5e5d4; --catalog-card: #faf9f1; --catalog-line: #cdd1bd; --catalog-display: Georgia, serif; --catalog-card-radius: .35rem 1.8rem .35rem 1.8rem; --catalog-nav: #394632; }
+body.theme-olive-garden .site-header { color: var(--catalog-nav); }
+body.theme-olive-garden .catalog-hero { grid-template-columns: 1fr; justify-items: start; background-image: linear-gradient(90deg, #e7e6d2 0 62%, #d9deca 62%); }
+body.theme-olive-garden .catalog-hero-content { margin-left: 0; text-align: left; }
+body.theme-olive-garden .catalog-couple-name { justify-items: start; }
+body.theme-olive-garden .catalog-hero-ornament span:nth-child(1), body.theme-olive-garden .catalog-hero-ornament span:nth-child(2) { border-radius: 65% 0 65% 0; transform: rotate(35deg); }
+body.theme-olive-garden .catalog-event-card { border-radius: .35rem 1.8rem .35rem 1.8rem; }
+@media (max-width: 700px) { body.theme-olive-garden .catalog-hero { background-image: linear-gradient(180deg, #e7e6d2 0 64%, #d9deca 64%); } body.theme-olive-garden .catalog-hero-content { margin-inline: auto; text-align: center; } body.theme-olive-garden .catalog-couple-name { justify-items: center; } }

@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-royal-classic { --catalog-paper: #f4efe6; --catalog-ink: #3b2b3d; --catalog-muted: #76647a; --catalog-accent: #896493; --catalog-hero: #e8dfeb; --catalog-story: #f8f4ef; --catalog-events: #ebe4ed; --catalog-card: #faf8f4; --catalog-line: #cfc1d2; --catalog-display: 'Palatino Linotype', Georgia, serif; --catalog-card-radius: 1rem; --catalog-nav: #3b2b3d; }
+body.theme-royal-classic .site-header { color: var(--catalog-nav); }
+body.theme-royal-classic .catalog-hero { background-image: radial-gradient(ellipse at 50% 10%, #f8f2fa, transparent 54%), linear-gradient(180deg, #e8dfeb, #e1d8e6); }
+body.theme-royal-classic .catalog-hero-content { max-width: 48rem; padding: 2rem 1.5rem; border-inline: 1px solid #b9a7bd; }
+body.theme-royal-classic .catalog-couple-name { line-height: 1.06; }
+body.theme-royal-classic .catalog-hero-ornament span:nth-child(1) { border-radius: 50% 50% 8% 8%; }
+body.theme-royal-classic .catalog-event-card { border-radius: 1rem; box-shadow: 0 8px 22px rgb(59 43 61 / 7%); }
+body.theme-royal-classic .catalog-closing { background: #e8dfeb; }
+@media (max-width: 700px) { body.theme-royal-classic .catalog-hero-content { padding-inline: .75rem; } }

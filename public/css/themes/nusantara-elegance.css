@@ -1,0 +1,12 @@
+@import './catalog-base.css';
+
+body.theme-nusantara-elegance { --catalog-paper: #f1eee5; --catalog-ink: #30433c; --catalog-muted: #63736a; --catalog-accent: #a77d45; --catalog-hero: #dfe6dd; --catalog-story: #f7f5ed; --catalog-events: #e5e9df; --catalog-card: #fbfaf4; --catalog-line: #c6cbbd; --catalog-display: Georgia, serif; --catalog-card-radius: .25rem 1.4rem; --catalog-nav: #30433c; }
+body.theme-nusantara-elegance .site-header { color: var(--catalog-nav); }
+body.theme-nusantara-elegance .catalog-hero { grid-template-columns: 1fr; background-image: linear-gradient(90deg, #dfe6dd 0 74%, #cbd8cb 74%); }
+body.theme-nusantara-elegance .catalog-hero-content { margin-left: 0; padding: 1.5rem; border-left: 3px solid #a77d45; text-align: left; }
+body.theme-nusantara-elegance .catalog-couple-name { justify-items: start; }
+body.theme-nusantara-elegance .catalog-hero-ornament span:nth-child(1) { top: 22%; right: 18%; width: 12vw; border-radius: 1rem 1rem 50% 50%; }
+body.theme-nusantara-elegance .catalog-story { background: #f7f5ed; }
+body.theme-nusantara-elegance .catalog-event-card { border-radius: .25rem 1.4rem; }
+body.theme-nusantara-elegance .catalog-closing { background: #30433c; color: #f1eee5; }
+@media (max-width: 700px) { body.theme-nusantara-elegance .catalog-hero { background-image: linear-gradient(180deg, #dfe6dd 0 72%, #cbd8cb 72%); } body.theme-nusantara-elegance .catalog-hero-content { margin-inline: auto; text-align: center; } body.theme-nusantara-elegance .catalog-couple-name { justify-items: center; } }

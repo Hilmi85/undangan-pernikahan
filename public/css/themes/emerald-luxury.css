@@ -1,0 +1,10 @@
+@import './catalog-base.css';
+
+body.theme-emerald-luxury { --catalog-paper: #f4f0e6; --catalog-ink: #173a31; --catalog-muted: #587267; --catalog-accent: #b99552; --catalog-hero: #12382e; --catalog-story: #f7f4eb; --catalog-events: #e7eee7; --catalog-card: #fbfaf5; --catalog-line: #cbbd99; --catalog-display: Georgia, serif; --catalog-card-radius: .2rem 1.4rem .2rem 1.4rem; --catalog-link-hover: #12382e; --catalog-nav: #f4f0e6; }
+body.theme-emerald-luxury .site-header { color: var(--catalog-nav); }
+body.theme-emerald-luxury .catalog-hero { grid-template-columns: 1fr; background-image: radial-gradient(ellipse at 50% 45%, #245345, #12382e 68%); color: #f4f0e6; }
+body.theme-emerald-luxury .catalog-hero-content { max-width: 52rem; padding: 2rem; border: 1px solid rgb(185 149 82 / 65%); }
+body.theme-emerald-luxury .catalog-event-card { border-color: #b99552; }
+body.theme-emerald-luxury .catalog-section-label { color: #9a793e; }
+body.theme-emerald-luxury .catalog-closing { background: #12382e; color: #f4f0e6; }
+@media (max-width: 700px) { body.theme-emerald-luxury .catalog-hero-content { padding: 1rem .65rem; } }

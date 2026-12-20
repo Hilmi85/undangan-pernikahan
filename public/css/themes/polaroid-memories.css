@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-polaroid-memories { --catalog-paper: #e7e5df; --catalog-ink: #3e4442; --catalog-muted: #69716d; --catalog-accent: #b16d55; --catalog-hero: #e9e7e1; --catalog-story: #f3f1ec; --catalog-events: #e1dfd8; --catalog-card: #fffefa; --catalog-line: #d6d3ca; --catalog-display: 'Palatino Linotype', Georgia, serif; --catalog-card-radius: .2rem; --catalog-nav: #3e4442; }
+body.theme-polaroid-memories .site-header { color: var(--catalog-nav); }
+body.theme-polaroid-memories .catalog-hero { background: linear-gradient(135deg, #e9e7e1, #d8ded9); }
+body.theme-polaroid-memories .catalog-hero-content { max-width: 52rem; padding: 2rem 2rem 2.7rem; border: .75rem solid #fffefa; border-bottom-width: 2.3rem; background: #fffefa; box-shadow: 0 18px 42px rgb(37 45 41 / 16%); transform: rotate(-1deg); }
+body.theme-polaroid-memories .catalog-couple-name { font-style: italic; }
+body.theme-polaroid-memories .catalog-hero-ornament span:nth-child(2) { background: #d6ddd5; }
+body.theme-polaroid-memories .catalog-event-card { border: .5rem solid #fffefa; border-bottom-width: 1rem; box-shadow: 0 10px 25px rgb(37 45 41 / 9%); }
+body.theme-polaroid-memories .catalog-gallery-item { padding: .6rem .6rem 1.7rem; background: #fffefa; box-shadow: 0 9px 24px rgb(37 45 41 / 12%); }
+@media (max-width: 700px) { body.theme-polaroid-memories .catalog-hero-content { padding: 1.1rem 1rem 1.5rem; border-width: .45rem; border-bottom-width: 1.2rem; } }

@@ -1,0 +1,12 @@
+@import './catalog-base.css';
+
+body.theme-vintage-floral { --catalog-paper: #eee5d5; --catalog-ink: #594839; --catalog-muted: #796a58; --catalog-accent: #956c64; --catalog-hero: #e8ddca; --catalog-story: #f5eee2; --catalog-events: #e7dccb; --catalog-card: #f8f1e5; --catalog-line: #cdbda7; --catalog-display: 'Palatino Linotype', Georgia, serif; --catalog-card-radius: .25rem; --catalog-nav: #594839; }
+body.theme-vintage-floral .site-header { color: var(--catalog-nav); }
+body.theme-vintage-floral .catalog-hero::before { position: absolute; z-index: -1; inset: 1.2rem; border: 1px solid #aa8c76; content: ''; }
+body.theme-vintage-floral .catalog-hero-content { width: min(100%, 48rem); }
+body.theme-vintage-floral .catalog-couple-name { font-style: italic; }
+body.theme-vintage-floral .catalog-kicker { letter-spacing: .28em; }
+body.theme-vintage-floral .catalog-story { background: repeating-linear-gradient(0deg, #f5eee2, #f5eee2 4px, #f1e8d9 5px); }
+body.theme-vintage-floral .catalog-event-card { box-shadow: 4px 5px 0 #d6c5af; }
+body.theme-vintage-floral .catalog-closing { background: #e6dac8; }
+@media (max-width: 700px) { body.theme-vintage-floral .catalog-hero::before { inset: .65rem; } }

@@ -1,0 +1,11 @@
+@import './catalog-base.css';
+
+body.theme-mediterranean { --catalog-paper: #f6f0e5; --catalog-ink: #254c5a; --catalog-muted: #5e777b; --catalog-accent: #c96e4f; --catalog-hero: #e9d9bc; --catalog-story: #f8f3e9; --catalog-events: #d9e6e5; --catalog-card: #fbf8ef; --catalog-line: #b7c8c4; --catalog-display: Georgia, serif; --catalog-card-radius: 1rem 1rem .25rem .25rem; --catalog-nav: #254c5a; }
+body.theme-mediterranean .site-header { color: var(--catalog-nav); }
+body.theme-mediterranean .catalog-hero { grid-template-columns: 1fr; justify-items: start; background-image: radial-gradient(circle at 78% 28%, #e7a96f 0 5rem, transparent 5.1rem), linear-gradient(115deg, #e9d9bc 0 56%, #d7e5e4 56%); }
+body.theme-mediterranean .catalog-hero-content { margin-left: 0; text-align: left; }
+body.theme-mediterranean .catalog-couple-name { justify-items: start; }
+body.theme-mediterranean .catalog-hero-ornament span:nth-child(1) { top: 18%; right: 25%; border: 1px solid #fff2d8; }
+body.theme-mediterranean .catalog-event-card { border-bottom: 3px solid #c96e4f; }
+body.theme-mediterranean .catalog-closing { background: #254c5a; color: #f6f0e5; }
+@media (max-width: 700px) { body.theme-mediterranean .catalog-hero { background-image: radial-gradient(circle at 85% 18%, #e7a96f 0 3.2rem, transparent 3.25rem), linear-gradient(180deg, #e9d9bc 0 60%, #d7e5e4 60%); } body.theme-mediterranean .catalog-hero-content { margin-inline: auto; text-align: center; } body.theme-mediterranean .catalog-couple-name { justify-items: center; } }
