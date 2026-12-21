@@ -37,6 +37,9 @@ class InvitationThemeTest extends TestCase
             ->assertSeeText('Polaroid Memories')
             ->assertSeeText('Scandinavian')
             ->assertSeeText('Bauhaus Modern')
+            ->assertSee('class="admin-filter-search-control"', false)
+            ->assertSee('class="admin-filter-chip"', false)
+            ->assertSee('class="theme-filter-actions"', false)
             ->assertDontSeeText('Pratinjau belum tersedia');
     }
 
@@ -53,7 +56,7 @@ class InvitationThemeTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.themes.index'));
 
         $response->assertOk()
-            ->assertSee('value="'.$invitation->id.'" selected', false)
+            ->assertDontSee('id="theme-invitation"', false)
             ->assertSeeText('Semua pratinjau memakai data Andi & Bima');
 
         foreach (app(InvitationThemeRegistry::class)->implemented() as $themeKey => $theme) {

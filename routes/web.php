@@ -5,12 +5,17 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InvitationController;
 use App\Http\Controllers\Admin\InvitationMediaController;
 use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Admin\ThemePricingController;
 use App\Http\Controllers\PublicInvitationController;
+use App\Http\Controllers\PublicThemeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::redirect('/', '/tema')->name('home');
+
+Route::get('/tema', [PublicThemeController::class, 'index'])->name('themes.index');
+Route::get('/tema/{themeKey}/demo', [PublicThemeController::class, 'demo'])
+    ->where('themeKey', '[A-Za-z0-9-]+')
+    ->name('themes.demo');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'create'])->name('login');
@@ -22,6 +27,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/themes', [ThemeController::class, 'index'])->name('themes.index');
+        Route::get('/themes/pricing', [ThemePricingController::class, 'edit'])->name('themes.pricing.edit');
+        Route::put('/themes/pricing', [ThemePricingController::class, 'update'])->name('themes.pricing.update');
 
         Route::scopeBindings()->group(function () {
             Route::get('/invitations/{invitation}/media', [InvitationMediaController::class, 'index'])->name('invitations.media.index');

@@ -186,6 +186,9 @@ class PublicInvitationTest extends TestCase
             ->assertDontSee('splide', false);
 
         $this->get(route('home'))
+            ->assertRedirect(route('themes.index'));
+
+        $this->get(route('themes.index'))
             ->assertOk()
             ->assertDontSee('js/invitation-motion.js', false);
     }

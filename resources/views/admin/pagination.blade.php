@@ -3,9 +3,9 @@
         <p class="pagination-summary">Menampilkan <strong>{{ $paginator->firstItem() }}–{{ $paginator->lastItem() }}</strong> dari <strong>{{ $paginator->total() }}</strong> undangan</p>
         <div class="pagination-controls">
             @if ($paginator->onFirstPage())
-                <span class="pagination-direction is-disabled" aria-disabled="true">Sebelumnya</span>
+                <span class="pagination-direction is-disabled" aria-disabled="true"><x-admin.icon name="chevron-left" /><span>Sebelumnya</span></span>
             @else
-                <a class="pagination-direction" href="{{ $paginator->previousPageUrl() }}" rel="prev">Sebelumnya</a>
+                <a class="pagination-direction" href="{{ $paginator->previousPageUrl() }}" rel="prev"><x-admin.icon name="chevron-left" /><span>Sebelumnya</span></a>
             @endif
 
             <span class="pagination-page-links">
@@ -25,9 +25,9 @@
             </span>
 
             @if ($paginator->hasMorePages())
-                <a class="pagination-direction" href="{{ $paginator->nextPageUrl() }}" rel="next">Berikutnya</a>
+                <a class="pagination-direction" href="{{ $paginator->nextPageUrl() }}" rel="next"><span>Berikutnya</span><x-admin.icon name="chevron-right" /></a>
             @else
-                <span class="pagination-direction is-disabled" aria-disabled="true">Berikutnya</span>
+                <span class="pagination-direction is-disabled" aria-disabled="true"><span>Berikutnya</span><x-admin.icon name="chevron-right" /></span>
             @endif
         </div>
     </nav>

@@ -2,6 +2,12 @@
 
 @section('title', 'Undangan Pernikahan — Nama Mempelai')
 
+@section('navigation')
+    <a href="#cerita">Cerita</a>
+    <a href="#acara">Acara</a>
+    <a href="{{ route('themes.index') }}">Jelajahi tema</a>
+@endsection
+
 @section('content')
     <section class="hero" aria-labelledby="hero-title">
         <div class="hero-ornament" aria-hidden="true"><span></span><span></span><span></span></div>

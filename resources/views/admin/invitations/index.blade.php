@@ -38,7 +38,7 @@
         <article class="stat-card"><span>Draft</span><strong>{{ $draftInvitations }}</strong></article>
     </section>
 
-    <section class="panel invitation-list-panel" aria-labelledby="invitation-list-heading">
+    <section class="panel admin-filter-panel invitation-list-panel" aria-labelledby="invitation-list-heading">
         <div class="invitation-list-heading">
             <div>
                 <p class="admin-eyebrow">Data undangan</p>
@@ -51,29 +51,38 @@
 
         <form action="{{ route('admin.invitations.index') }}" method="get" class="invitation-filters" aria-label="Cari dan filter undangan">
             <div class="field invitation-search-field">
-                <label for="search">Cari undangan</label>
-                <input id="search" name="search" type="search" value="{{ $search }}" placeholder="Nama pasangan, klien, atau slug">
+                <label class="sr-only" for="search">Cari undangan</label>
+                <div class="admin-filter-search-control">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
+                    <input id="search" name="search" type="search" value="{{ $search }}" placeholder="Cari nama pasangan, klien, atau slug">
+                </div>
             </div>
             <div class="field invitation-filter-field">
-                <label for="status">Status</label>
-                <select id="status" name="status">
-                    <option value="">Semua status</option>
-                    <option value="draft" @selected($status === 'draft')>Draft</option>
-                    <option value="published" @selected($status === 'published')>Terbit</option>
-                </select>
+                <label class="sr-only" for="status">Filter status undangan</label>
+                <div class="admin-filter-chip">
+                    <select id="status" class="admin-filter-select" name="status">
+                        <option value="">Semua status</option>
+                        <option value="draft" @selected($status === 'draft')>Draft</option>
+                        <option value="published" @selected($status === 'published')>Terbit</option>
+                    </select>
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5" /></svg>
+                </div>
             </div>
             <div class="field invitation-sort-field">
-                <label for="sort">Urutkan</label>
-                <select id="sort" name="sort">
-                    <option value="updated_desc" @selected($sort === 'updated_desc')>Terbaru diperbarui</option>
-                    <option value="updated_asc" @selected($sort === 'updated_asc')>Terlama diperbarui</option>
-                    <option value="couple_asc" @selected($sort === 'couple_asc')>Nama pasangan A–Z</option>
-                </select>
+                <label class="sr-only" for="sort">Urutan undangan</label>
+                <div class="admin-filter-chip invitation-sort-chip">
+                    <select id="sort" class="admin-filter-select" name="sort">
+                        <option value="updated_desc" @selected($sort === 'updated_desc')>Terbaru diperbarui</option>
+                        <option value="updated_asc" @selected($sort === 'updated_asc')>Terlama diperbarui</option>
+                        <option value="couple_asc" @selected($sort === 'couple_asc')>Nama pasangan A–Z</option>
+                    </select>
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5" /></svg>
+                </div>
             </div>
             <div class="invitation-filter-actions">
-                <button class="button button-secondary" type="submit">Terapkan</button>
+                <button class="button button-primary" type="submit"><x-admin.icon name="filter" /><span>Terapkan</span></button>
                 @if ($hasActiveFilters)
-                    <a class="button button-quiet" href="{{ route('admin.invitations.index') }}">Atur ulang</a>
+                    <a class="button button-quiet" href="{{ route('admin.invitations.index') }}"><x-admin.icon name="reset" /><span>Atur ulang</span></a>
                 @endif
             </div>
         </form>
@@ -86,11 +95,11 @@
                 @if ($totalInvitations === 0)
                     <h3>Belum ada undangan</h3>
                     <p>Buat undangan pertama untuk mulai mengisi informasi dan menyiapkan pratinjau.</p>
-                    <a class="button button-primary" href="{{ route('admin.invitations.create') }}">Buat undangan pertama</a>
+                    <a class="button button-primary" href="{{ route('admin.invitations.create') }}"><x-admin.icon name="add" /><span>Buat undangan pertama</span></a>
                 @else
                     <h3>Tidak ada undangan yang cocok</h3>
                     <p>Ubah kata pencarian atau filter status untuk melihat hasil lainnya.</p>
-                    <a class="button button-secondary" href="{{ route('admin.invitations.index') }}">Hapus filter</a>
+                    <a class="button button-secondary" href="{{ route('admin.invitations.index') }}"><x-admin.icon name="reset" /><span>Hapus filter</span></a>
                 @endif
             </div>
         @else
@@ -120,7 +129,7 @@
                                 <span class="invitation-url-details">
                                 @if ($invitation->status === 'published')
                                     <a class="text-link invitation-public-link" href="{{ route('invitations.public', ['slug' => $invitation->slug]) }}" target="_blank" rel="noopener noreferrer" aria-label="Buka undangan publik {{ $invitation->bride_name }} dan {{ $invitation->groom_name }} di tab baru">/{{ $invitation->slug }}</a>
-                                    <button class="button button-secondary copy-button" type="button" data-copy-url="{{ route('invitations.public', ['slug' => $invitation->slug]) }}" aria-label="Salin URL undangan {{ $invitation->bride_name }} dan {{ $invitation->groom_name }}">
+                                    <button class="button button-secondary button-compact copy-button" type="button" data-copy-url="{{ route('invitations.public', ['slug' => $invitation->slug]) }}" aria-label="Salin URL undangan {{ $invitation->bride_name }} dan {{ $invitation->groom_name }}">
                                         <svg class="invitation-action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
                                         <span>Salin URL</span>
                                     </button>
@@ -139,36 +148,41 @@
                                     <span class="invitation-event-label">acara</span>
                                 </span>
                             </td>
-                            <td data-label="Diperbarui">{{ $invitation->updated_at->format('d-m-Y H:i') }}</td>
+                            <td data-label="Diperbarui">
+                                <span class="invitation-updated-details">
+                                    <time class="invitation-updated-date" datetime="{{ $invitation->updated_at->format('Y-m-d') }}">{{ $invitation->updated_at->format('d-m-Y') }}</time>
+                                    <time class="invitation-updated-time" datetime="{{ $invitation->updated_at->format('H:i:s') }}">{{ $invitation->updated_at->format('H:i') }}</time>
+                                </span>
+                            </td>
                             <td data-label="Aksi">
                                 <div class="invitation-row-actions">
                                     <div class="invitation-action-row invitation-action-row-top">
-                                        <a class="button button-secondary invitation-action-edit" href="{{ route('admin.invitations.edit', $invitation) }}">
+                                        <a class="button button-secondary button-compact invitation-action-edit" href="{{ route('admin.invitations.edit', $invitation) }}">
                                             <svg class="invitation-action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5" /><path d="M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z" /></svg>
                                             <span>Edit</span>
                                         </a>
-                                        <a class="button button-secondary invitation-action-photo" href="{{ route('admin.invitations.media.index', $invitation) }}">
+                                        <a class="button button-secondary button-compact invitation-action-photo" href="{{ route('admin.invitations.media.index', $invitation) }}">
                                             <svg class="invitation-action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m21 15-5-5L5 20" /></svg>
                                             <span>Foto</span>
                                         </a>
                                         <form method="post" action="{{ route('admin.invitations.destroy', $invitation) }}" onsubmit="return confirm('Hapus undangan ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="button button-danger invitation-action-delete" type="submit">
+                                            <button class="button button-danger button-compact invitation-action-delete" type="submit">
                                                 <svg class="invitation-action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6" /></svg>
                                                 <span>Hapus</span>
                                             </button>
                                         </form>
                                     </div>
                                     <div class="invitation-action-row invitation-action-row-bottom">
-                                        <a class="button button-secondary invitation-action-preview" href="{{ route('admin.invitations.preview', $invitation) }}">
+                                        <a class="button button-secondary button-compact invitation-action-preview" href="{{ route('admin.invitations.preview', $invitation) }}">
                                             <svg class="invitation-action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" /><circle cx="12" cy="12" r="2.5" /></svg>
                                             <span>Pratinjau</span>
                                         </a>
                                         @if ($invitation->status === 'published')
                                             <form method="post" action="{{ route('admin.invitations.unpublish', $invitation) }}">
                                                 @csrf
-                                                <button class="button button-secondary invitation-action-unpublish" type="submit">
+                                                <button class="button button-secondary button-compact invitation-action-unpublish" type="submit">
                                                     <svg class="invitation-action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M10 9v6m4-6v6" /></svg>
                                                     <span>Batalkan terbit</span>
                                                 </button>
@@ -176,7 +190,7 @@
                                         @else
                                             <form method="post" action="{{ route('admin.invitations.publish', $invitation) }}">
                                                 @csrf
-                                                <button class="button button-secondary invitation-action-publish" type="submit">
+                                                <button class="button button-secondary button-compact invitation-action-publish" type="submit">
                                                     <svg class="invitation-action-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5" /><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" /></svg>
                                                     <span>Terbitkan</span>
                                                 </button>

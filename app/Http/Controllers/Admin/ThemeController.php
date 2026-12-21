@@ -65,12 +65,10 @@ class ThemeController extends Controller
             'plannedThemeCount' => count($catalog) - count($themes->implemented()),
             'categories' => $themes->categories(),
             'filters' => [
-                'invitation' => $selectedInvitation?->id ?? '',
                 'category' => $filters['category'] ?? '',
                 'status' => $filters['status'] ?? '',
                 'search' => trim($filters['search'] ?? ''),
             ],
-            'invitations' => $invitations,
             'selectedInvitation' => $selectedInvitation,
         ]);
     }

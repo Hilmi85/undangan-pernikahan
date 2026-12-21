@@ -30,6 +30,11 @@ class AdminDashboardTest extends TestCase
             ->assertSeeText('/siti-andi')
             ->assertSeeText('Terbit')
             ->assertSeeText('1')
+            ->assertSee('<th scope="col">Aksi</th>', false)
+            ->assertSee('class="button button-secondary dashboard-edit-link"', false)
+            ->assertSee('class="admin-topbar"', false)
+            ->assertSee('class="dashboard-quick-actions"', false)
+            ->assertSee(route('admin.themes.pricing.edit'), false)
             ->assertSee(route('admin.invitations.edit', $invitation));
     }
 }

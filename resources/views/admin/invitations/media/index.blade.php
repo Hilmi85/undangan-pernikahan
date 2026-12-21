@@ -14,7 +14,7 @@
             <h1>Kelola foto</h1>
             <p class="muted">{{ $mediaCount }} dari {{ $imageLimit }} foto digunakan.</p>
         </div>
-        <a class="button button-secondary" href="{{ route('admin.invitations.edit', $invitation) }}">Kembali ke editor</a>
+        <a class="button button-secondary" href="{{ route('admin.invitations.edit', $invitation) }}"><x-admin.icon name="back" /><span>Kembali ke editor</span></a>
     </div>
 
     @if ($errors->any())
@@ -48,7 +48,7 @@
                 <input id="alt_text" name="alt_text" value="{{ old('alt_text') }}" maxlength="255" @disabled($mediaCount >= $imageLimit) required aria-describedby="alt-text-help">
                 <small id="alt-text-help">Jelaskan isi foto secara singkat untuk pembaca layar.</small>
             </div>
-            <button class="button button-primary" type="submit" @disabled($mediaCount >= $imageLimit)>Unggah foto</button>
+            <button class="button button-primary" type="submit" @disabled($mediaCount >= $imageLimit)><x-admin.icon name="upload" /><span>Unggah foto</span></button>
         </form>
     </section>
 
@@ -97,7 +97,7 @@
                                     <input id="replace-image-{{ $item->id }}" name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="replace-image-help-{{ $item->id }}">
                                     <small id="replace-image-help-{{ $item->id }}">Kosongkan jika hanya mengubah deskripsi.</small>
                                 </div>
-                                <button class="button button-secondary" type="submit">Simpan perubahan</button>
+                                <button class="button button-secondary" type="submit"><x-admin.icon name="save" /><span>Simpan perubahan</span></button>
                             </form>
 
                             <div class="media-card-actions">
@@ -105,18 +105,18 @@
                                     <form action="{{ route('admin.invitations.media.move', [$invitation, $item]) }}" method="post">
                                         @csrf
                                         <input type="hidden" name="direction" value="up">
-                                        <button class="button button-secondary" type="submit" @disabled($loop->first) aria-label="Naikkan foto {{ $loop->iteration }}" title="Naikkan foto">Naikkan</button>
+                                        <button class="button button-secondary" type="submit" @disabled($loop->first) aria-label="Naikkan foto {{ $loop->iteration }}" title="Naikkan foto"><x-admin.icon name="move-up" /><span>Naikkan</span></button>
                                     </form>
                                     <form action="{{ route('admin.invitations.media.move', [$invitation, $item]) }}" method="post">
                                         @csrf
                                         <input type="hidden" name="direction" value="down">
-                                        <button class="button button-secondary" type="submit" @disabled($loop->last) aria-label="Turunkan foto {{ $loop->iteration }}" title="Turunkan foto">Turunkan</button>
+                                        <button class="button button-secondary" type="submit" @disabled($loop->last) aria-label="Turunkan foto {{ $loop->iteration }}" title="Turunkan foto"><x-admin.icon name="move-down" /><span>Turunkan</span></button>
                                     </form>
                                 </div>
                                 <form action="{{ route('admin.invitations.media.destroy', [$invitation, $item]) }}" method="post" onsubmit="return confirm('Hapus foto ini dari undangan?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="text-button text-danger" type="submit">Hapus foto {{ $loop->iteration }}</button>
+                                    <button class="button button-danger media-delete-button" type="submit"><x-admin.icon name="delete" /><span>Hapus foto {{ $loop->iteration }}</span></button>
                                 </form>
                             </div>
                         </div>

@@ -99,6 +99,9 @@ class AdminInvitationTest extends TestCase
             ->assertSeeText('Siti & Andi')
             ->assertDontSeeText('Siti & Budi')
             ->assertDontSeeText('Aulia & Raka')
+            ->assertSee('class="admin-filter-search-control"', false)
+            ->assertSee('class="admin-filter-chip"', false)
+            ->assertSee('class="admin-filter-select"', false)
             ->assertSee('value="Siti"', false)
             ->assertSee('value="published" selected', false)
             ->assertSee('value="couple_asc" selected', false);
@@ -190,6 +193,7 @@ class AdminInvitationTest extends TestCase
         $publishedInvitation = Invitation::factory()->create([
             'slug' => 'siti-andi',
             'status' => Invitation::STATUS_PUBLISHED,
+            'updated_at' => '2026-12-20 13:57:00',
         ]);
         $draftInvitation = Invitation::factory()->create([
             'slug' => 'rani-budi',
@@ -199,21 +203,27 @@ class AdminInvitationTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.invitations.index'));
 
         $response->assertOk()
+            ->assertSee('href="'.asset('css/admin.css').'?v='.filemtime(public_path('css/admin.css')).'"', false)
             ->assertSee('<th scope="col">Aksi</th>', false)
             ->assertSee(route('admin.invitations.edit', $publishedInvitation))
             ->assertSee(route('admin.invitations.media.index', $publishedInvitation))
             ->assertSee(route('admin.invitations.preview', $publishedInvitation))
             ->assertSee(route('admin.invitations.edit', $draftInvitation))
             ->assertSee('data-copy-url="'.route('invitations.public', ['slug' => 'siti-andi']).'"', false)
-            ->assertSee('class="button button-secondary copy-button"', false)
-            ->assertSee('class="button button-secondary invitation-action-edit"', false)
-            ->assertSee('class="button button-secondary invitation-action-photo"', false)
-            ->assertSee('class="button button-secondary invitation-action-preview"', false)
-            ->assertSee('class="button button-secondary invitation-action-publish"', false)
-            ->assertSee('class="button button-secondary invitation-action-unpublish"', false)
-            ->assertSee('class="button button-danger invitation-action-delete"', false)
+            ->assertSee('class="button button-secondary button-compact copy-button"', false)
+            ->assertSee('class="button button-secondary button-compact invitation-action-edit"', false)
+            ->assertSee('class="button button-secondary button-compact invitation-action-photo"', false)
+            ->assertSee('class="button button-secondary button-compact invitation-action-preview"', false)
+            ->assertSee('class="button button-secondary button-compact invitation-action-publish"', false)
+            ->assertSee('class="button button-secondary button-compact invitation-action-unpublish"', false)
+            ->assertSee('class="button button-danger button-compact invitation-action-delete"', false)
             ->assertSee('class="invitation-action-row invitation-action-row-top"', false)
             ->assertSee('class="invitation-action-row invitation-action-row-bottom"', false)
+            ->assertSee('class="invitation-updated-details"', false)
+            ->assertSee('datetime="2026-12-20"', false)
+            ->assertSee('datetime="13:57:00"', false)
+            ->assertSeeText('20-12-2026')
+            ->assertSeeText('13:57')
             ->assertSeeText('Terbitkan')
             ->assertSeeText('Batalkan terbit')
             ->assertSeeText('Hapus')

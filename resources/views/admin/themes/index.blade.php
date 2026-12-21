@@ -9,7 +9,10 @@
             <h1>Katalog tema</h1>
             <p class="muted">Bandingkan tema aktif lewat pratinjau langsung dengan data undangan.</p>
         </div>
-        <a class="button button-primary" href="{{ route('admin.invitations.create') }}">Buat undangan</a>
+        <div class="invitation-heading-actions">
+            <a class="button button-secondary" href="{{ route('admin.themes.pricing.edit') }}"><x-admin.icon name="price" /><span>Atur tipe dan harga</span></a>
+            <a class="button button-primary" href="{{ route('admin.invitations.create') }}"><x-admin.icon name="add" /><span>Buat undangan</span></a>
+        </div>
     </div>
 
     <section class="stat-grid theme-stat-grid" aria-label="Ringkasan katalog tema">
@@ -18,43 +21,41 @@
         <article class="stat-card"><span>Dalam rencana</span><strong>{{ $plannedThemeCount }}</strong></article>
     </section>
 
-    <form action="{{ route('admin.themes.index') }}" method="get" class="panel theme-filter-panel" aria-label="Filter katalog tema">
+    <form action="{{ route('admin.themes.index') }}" method="get" class="panel admin-filter-panel theme-filter-panel" aria-label="Filter katalog tema">
         <div class="theme-filter-grid">
-            <div class="field">
-                <label for="theme-search">Cari tema</label>
-                <input id="theme-search" name="search" type="search" value="{{ $filters['search'] }}" placeholder="Nama, kategori, atau arah visual">
+            <div class="field theme-filter-search-field">
+                <label class="sr-only" for="theme-search">Cari tema</label>
+                <div class="admin-filter-search-control">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
+                    <input id="theme-search" name="search" type="search" value="{{ $filters['search'] }}" placeholder="Cari nama, kategori, atau arah visual">
+                </div>
             </div>
-            <div class="field">
-                <label for="theme-category">Kategori</label>
-                <select id="theme-category" name="category">
-                    <option value="">Semua kategori</option>
-                    @foreach ($categories as $category)
-                        <option value="{{ $category }}" @selected($filters['category'] === $category)>{{ $category }}</option>
-                    @endforeach
-                </select>
+            <div class="field theme-filter-category-field">
+                <label class="sr-only" for="theme-category">Filter kategori tema</label>
+                <div class="admin-filter-chip">
+                    <select id="theme-category" class="admin-filter-select" name="category">
+                        <option value="">Semua kategori</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category }}" @selected($filters['category'] === $category)>{{ $category }}</option>
+                        @endforeach
+                    </select>
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5" /></svg>
+                </div>
             </div>
-            <div class="field">
-                <label for="theme-status">Status tema</label>
-                <select id="theme-status" name="status">
-                    <option value="">Semua status</option>
-                    <option value="implemented" @selected($filters['status'] === 'implemented')>Siap digunakan</option>
-                    <option value="planned" @selected($filters['status'] === 'planned')>Dalam rencana</option>
-                </select>
-            </div>
-            <div class="field">
-                <label for="theme-invitation">Data undangan untuk pratinjau</label>
-                <select id="theme-invitation" name="invitation">
-                    @if ($invitations->isEmpty())
-                        <option value="">Belum ada undangan</option>
-                    @endif
-                    @foreach ($invitations as $invitation)
-                        <option value="{{ $invitation->id }}" @selected((string) $filters['invitation'] === (string) $invitation->id)>{{ $invitation->bride_name }} &amp; {{ $invitation->groom_name }} — /{{ $invitation->slug }}</option>
-                    @endforeach
-                </select>
+            <div class="field theme-filter-status-field">
+                <label class="sr-only" for="theme-status">Filter status tema</label>
+                <div class="admin-filter-chip">
+                    <select id="theme-status" class="admin-filter-select" name="status">
+                        <option value="">Semua status</option>
+                        <option value="implemented" @selected($filters['status'] === 'implemented')>Siap digunakan</option>
+                        <option value="planned" @selected($filters['status'] === 'planned')>Dalam rencana</option>
+                    </select>
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5" /></svg>
+                </div>
             </div>
             <div class="theme-filter-actions">
-                <button class="button button-primary" type="submit">Terapkan</button>
-                <a class="text-link" href="{{ route('admin.themes.index') }}">Reset</a>
+                <button class="button button-primary" type="submit"><x-admin.icon name="filter" /><span>Terapkan</span></button>
+                <a class="button button-quiet theme-reset-button" href="{{ route('admin.themes.index') }}"><x-admin.icon name="reset" /><span>Reset</span></a>
             </div>
         </div>
     </form>
@@ -115,10 +116,10 @@
                             <div class="theme-card-actions">
                                 @if ($isImplemented)
                                     @if ($selectedInvitation)
-                                        <a class="button button-secondary theme-card-action-button" href="{{ route('admin.invitations.preview', ['invitation' => $selectedInvitation, 'theme' => $themeKey]) }}">Pratinjau tema</a>
-                                        <a class="button button-secondary theme-card-action-button" href="{{ route('admin.invitations.edit', ['invitation' => $selectedInvitation, 'theme' => $themeKey]) }}">Pilih di editor</a>
+                                        <a class="button button-secondary button-small theme-card-action-button" href="{{ route('admin.invitations.preview', ['invitation' => $selectedInvitation, 'theme' => $themeKey]) }}"><x-admin.icon name="preview" /><span>Pratinjau tema</span></a>
+                                        <a class="button button-secondary button-small theme-card-action-button" href="{{ route('admin.invitations.edit', ['invitation' => $selectedInvitation, 'theme' => $themeKey]) }}"><x-admin.icon name="edit" /><span>Pilih di editor</span></a>
                                     @else
-                                        <a class="button button-secondary theme-card-action-button" href="{{ route('admin.invitations.create', ['theme' => $themeKey]) }}">Gunakan pada undangan baru</a>
+                                        <a class="button button-secondary button-small theme-card-action-button" href="{{ route('admin.invitations.create', ['theme' => $themeKey]) }}"><x-admin.icon name="add" /><span>Gunakan pada undangan baru</span></a>
                                     @endif
                                     @if ($selectedInvitation && $selectedInvitation->theme_key === $themeKey)
                                         <span class="theme-current-label">Tema tersimpan saat ini</span>
